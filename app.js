@@ -1,13 +1,20 @@
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // launcher preview, written for this site; nothing here is saved or sent
+const go=(u,k)=>{for(const x of u.querySelectorAll('.side button'))x.setAttribute('aria-pressed',x.dataset.page===k);for(const x of u.querySelectorAll('.page'))x.hidden=x.dataset.page!==k};
+document.addEventListener('click',e=>{const u=e.target.closest('.ui');if(!u)return;u.touched=1;const b=e.target.closest('.side button');if(b)go(u,b.dataset.page)});
+// "See the launcher" links follow the window wherever it was placed
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#launcher"]');if(!a)return;const s=$('#launcher'),w=$('#ui-own,#ui-pic,.ui:not([hidden])');if(w&&(!s||s.hidden||!s.contains(w))){e.preventDefault();w.scrollIntoView({block:'center'})}});
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+document.addEventListener('pointermove',e=>{const u=e.target.closest?.('.mv-tilt');for(const x of $$('.mv-tilt'))if(x!==u){x.style.removeProperty('--rx');x.style.removeProperty('--ry')}if(!u||e.pointerType==='touch'||calm.matches)return;const r=u.getBoundingClientRect();u.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');u.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')});
+// pages turn by themselves until the visitor touches the window
+setInterval(()=>{const u=$('.mv-auto:not([hidden])');if(!u||u.touched||calm.matches||document.hidden||u.querySelector('[contenteditable]'))return;const r=u.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const b=[...u.querySelectorAll('.side button')],i=b.findIndex(x=>x.getAttribute('aria-pressed')==='true');if(b.length>1)go(u,b[(i+1)%b.length].dataset.page)},3500);
 const ui=$('#ui');if(ui){const at=s=>ui.querySelector(s),start=at('.start'),room=at('.room'),pc=at('.pc');
  const sum=()=>{const on=k=>ui.querySelectorAll('.seg')[k]?.querySelector('[aria-pressed=true]')?.textContent||'';const put=(k,v)=>{const x=at(`[data-sum=${k}]`);if(x)x.textContent=v};put('res',on(0));put('fg',on(1));put('mods',ui.querySelectorAll('.get[data-get="2"]').length)};
  const press=b=>{for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b)};
  const step=(el,k,v,ms)=>{const n=el[k+'Run']=(el[k+'Run']||0)+1;setTimeout(()=>{if(el[k+'Run']===n){el.dataset[k]=v;sum()}},ms)};
  ui.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.page){for(const x of ui.querySelectorAll('.side button'))x.setAttribute('aria-pressed',x===b);for(const x of ui.querySelectorAll('.page'))x.hidden=x.dataset.page!==b.dataset.page}
-  else if(b===start){if(b.dataset.start==='0'){b.dataset.start='1';step(b,'start','2',1900)}else if(b.dataset.start==='2')b.dataset.start='0'}
+  if(b===start){if(b.dataset.start==='0'){b.dataset.start='1';step(b,'start','2',1900)}else if(b.dataset.start==='2')b.dataset.start='0'}
   else if(b.matches('.switch')){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);at('.shot2').classList.toggle('plain',!on)}
   else if(b.closest('.seg'))press(b);
   else if(b.dataset.shot){press(b);for(const [k,w] of [['.on','after'],['.off','before']]){const i=at('.shot2 '+k);i.src=`img/s${b.dataset.shot}-${w}.webp`;i.alt=b.textContent+(w==='after'?' with BASIM Graphics':' without the mod')}}
