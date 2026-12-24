@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://basim2.github.io/basim-launcher/sitemap.xml
