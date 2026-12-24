@@ -11,6 +11,7 @@ document.addEventListener('pointermove',e=>{const u=e.target.closest?.('.mv-tilt
 setInterval(()=>{const u=$('.mv-auto:not([hidden])');if(!u||u.touched||calm.matches||document.hidden||u.querySelector('[contenteditable]'))return;const r=u.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const b=[...u.querySelectorAll('.side button')],i=b.findIndex(x=>x.getAttribute('aria-pressed')==='true');if(b.length>1)go(u,b[(i+1)%b.length].dataset.page)},3500);
 // full launcher window: every option works on the page only; nothing is checked, installed or started
 const lxPick=b=>{for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b)};
+const lxFlip=b=>b.dataset.s=b.dataset.s==='0'?'2':'0';
 const lxMark=(x,k)=>{for(const b of x.querySelectorAll('[data-go]'))b.setAttribute('aria-pressed',b.dataset.go===k)};
 const later=(el,ms,fn)=>{const n=el.run=(el.run||0)+1;setTimeout(()=>{if(el.run===n)fn()},ms)};
 document.addEventListener('click',e=>{const x=e.target.closest('.lx'),b=e.target.closest('button');if(!x||!b)return;const at=s=>x.querySelector(s),body=at('.lx-body'),d=b.dataset;
@@ -21,8 +22,10 @@ document.addEventListener('click',e=>{const x=e.target.closest('.lx'),b=e.target
  else if(d.tint){lxPick(b);d.tint.split(',').forEach((c,i)=>x.style.setProperty(['--a','--a2','--on'][i],c))}
  else if(b.matches('.get')){if(d.get==='0'){d.get='1';later(b,1500,()=>d.get='2')}else if(d.get!=='1')d.get=d.get==='2'?'3':'2'}
  else if(b.matches('.make')){const r=at('.room'),on=r.dataset.room==='0';r.dataset.room=on?'1':'0';at('.num').textContent=on?String(Math.floor(1e5+Math.random()*9e5)).replace(/(...)/,'$1 '):'••• •••';later(r,on?2600:0,()=>r.dataset.room=on?'2':'0')}
- else if(d.do==='check'){if(d.s==='1')return;const l=[...x.querySelectorAll('.lx-cards li')],r=at('.lx-ring'),put=n=>{r.style.setProperty('--n',8*n/l.length);r.textContent=n+'/'+l.length};d.s='1';l.forEach(y=>y.classList.add('wait'));put(0);const step=n=>later(b,260,()=>{l[n].classList.remove('wait');put(n+1);if(n+1<l.length)step(n+1);else d.s='0'});step(0)}
- else if(d.do==='play'){const set=v=>{d.s=v;at('.lx-foot .state').dataset.s=v};if(d.s==='0'){set('1');later(b,1900,()=>set('2'))}else if(d.s==='2')set('0')}
+ else if(d.do==='check'){if(d.s==='1')return;const l=[...x.querySelectorAll('[data-sec=setup] .lx-cards li')],r=at('.lx-ring'),put=n=>{r.style.setProperty('--n',8*n/l.length);r.querySelector('span').firstChild.data=n};d.s='1';l.forEach(y=>y.classList.add('wait'));put(0);const step=n=>later(b,260,()=>{l[n].classList.remove('wait');put(n+1);if(n+1<l.length)step(n+1);else d.s='0'});step(0)}
+ else if(d.do==='play'){const set=v=>{d.s=v;at('.lx-foot .state').dataset.s=v},log=at('.lx-log'),say=t=>{if(!log)return;const p=document.createElement('p');p.textContent=t;log.append(p);log.scrollTop=log.scrollHeight};if(d.s==='0'){set('1');if(log){log.textContent='';['Checking game files','Checking runtimes: 9 of 9','Loading mods','Starting the game'].forEach((t,i)=>later(log.appendChild(document.createElement('i')),i*430,()=>say(t)));setTimeout(()=>d.s==='2'&&say('The game is running'),2000)}later(b,1900,()=>set('2'))}else if(d.s==='2'){set('0');say('Closed')}}
+ else if(d.do==='clear')at('.lx-log').textContent='';
+ else if(d.do==='link'){lxFlip(b)}
  else if(d.do){if(d.s==='0'){d.s='1';later(b,1600,()=>d.s='2')}}
 });
 for(const t of ['wheel','touchmove','pointerdown'])document.addEventListener(t,e=>{const x=e.target.closest?.('.lx-body')?.closest('.lx');if(x)x.goal=''},{capture:true,passive:true});
