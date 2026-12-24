@@ -9,6 +9,25 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)');
 document.addEventListener('pointermove',e=>{const u=e.target.closest?.('.mv-tilt');for(const x of $$('.mv-tilt'))if(x!==u){x.style.removeProperty('--rx');x.style.removeProperty('--ry')}if(!u||e.pointerType==='touch'||calm.matches)return;const r=u.getBoundingClientRect();u.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');u.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*7+'deg')});
 // pages turn by themselves until the visitor touches the window
 setInterval(()=>{const u=$('.mv-auto:not([hidden])');if(!u||u.touched||calm.matches||document.hidden||u.querySelector('[contenteditable]'))return;const r=u.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const b=[...u.querySelectorAll('.side button')],i=b.findIndex(x=>x.getAttribute('aria-pressed')==='true');if(b.length>1)go(u,b[(i+1)%b.length].dataset.page)},3500);
+// full launcher window: every option works on the page only; nothing is checked, installed or started
+const lxPick=b=>{for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b)};
+const lxMark=(x,k)=>{for(const b of x.querySelectorAll('[data-go]'))b.setAttribute('aria-pressed',b.dataset.go===k)};
+const later=(el,ms,fn)=>{const n=el.run=(el.run||0)+1;setTimeout(()=>{if(el.run===n)fn()},ms)};
+document.addEventListener('click',e=>{const x=e.target.closest('.lx'),b=e.target.closest('button');if(!x||!b)return;const at=s=>x.querySelector(s),body=at('.lx-body'),d=b.dataset;
+ if(d.go){const s=body.querySelector(`[data-sec="${d.go}"]`);if(!s)return;x.goal=d.go;later(body,2500,()=>x.goal='');lxMark(x,d.go);body.scrollTo({top:s.offsetTop,behavior:calm.matches?'auto':'smooth'})}
+ else if(b.closest('.seg')){lxPick(b);const s=b.closest('[data-off]');if(s){const t=at(s.dataset.off),off=b.textContent.trim()==='Off';if(t)for(const y of t.matches('select')?[t]:t.children)y.disabled=off}}
+ else if(b.matches('.switch')){const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);if(d.shot2)at('.shot2').classList.toggle('plain',!on)}
+ else if(d.shot){lxPick(b);for(const [k,w] of [['.on','after'],['.off','before']]){const i=at('.shot2 '+k);i.src=`img/s${d.shot}-${w}.webp`;i.alt=b.textContent+(w==='after'?' with BASIM Graphics':' without the mod')}}
+ else if(d.tint){lxPick(b);d.tint.split(',').forEach((c,i)=>x.style.setProperty(['--a','--a2','--on'][i],c))}
+ else if(b.matches('.get')){if(d.get==='0'){d.get='1';later(b,1500,()=>d.get='2')}else if(d.get!=='1')d.get=d.get==='2'?'3':'2'}
+ else if(b.matches('.make')){const r=at('.room'),on=r.dataset.room==='0';r.dataset.room=on?'1':'0';at('.num').textContent=on?String(Math.floor(1e5+Math.random()*9e5)).replace(/(...)/,'$1 '):'••• •••';later(r,on?2600:0,()=>r.dataset.room=on?'2':'0')}
+ else if(d.do==='check'){if(d.s==='1')return;const l=[...x.querySelectorAll('.lx-cards li')],r=at('.lx-ring'),put=n=>{r.style.setProperty('--n',8*n/l.length);r.textContent=n+'/'+l.length};d.s='1';l.forEach(y=>y.classList.add('wait'));put(0);const step=n=>later(b,260,()=>{l[n].classList.remove('wait');put(n+1);if(n+1<l.length)step(n+1);else d.s='0'});step(0)}
+ else if(d.do==='play'){const set=v=>{d.s=v;at('.lx-foot .state').dataset.s=v};if(d.s==='0'){set('1');later(b,1900,()=>set('2'))}else if(d.s==='2')set('0')}
+ else if(d.do){if(d.s==='0'){d.s='1';later(b,1600,()=>d.s='2')}}
+});
+for(const t of ['wheel','touchmove','pointerdown'])document.addEventListener(t,e=>{const x=e.target.closest?.('.lx-body')?.closest('.lx');if(x)x.goal=''},{capture:true,passive:true});
+document.addEventListener('scrollend',e=>{const y=e.target;if(y.matches?.('.lx-body')&&y.closest('.lx').goal)later(y,150,()=>y.closest('.lx').goal='')},true);
+document.addEventListener('scroll',e=>{const y=e.target;if(!y.matches?.('.lx-body'))return;const x=y.closest('.lx');if(x.goal)return;const s=[...y.querySelectorAll('[data-sec]')],end=y.scrollTop+y.clientHeight>y.scrollHeight-4;lxMark(x,(end?s.at(-1):s.filter(z=>z.offsetTop<=y.scrollTop+90).at(-1)||s[0]).dataset.sec)},true);
 const ui=$('#ui');if(ui){const at=s=>ui.querySelector(s),start=at('.start'),room=at('.room'),pc=at('.pc');
  const sum=()=>{const on=k=>ui.querySelectorAll('.seg')[k]?.querySelector('[aria-pressed=true]')?.textContent||'';const put=(k,v)=>{const x=at(`[data-sum=${k}]`);if(x)x.textContent=v};put('res',on(0));put('fg',on(1));put('mods',ui.querySelectorAll('.get[data-get="2"]').length)};
  const press=b=>{for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b)};
