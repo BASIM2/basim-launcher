@@ -16,4 +16,4 @@ BASIM Launcher (لانشر باسم) runs GTA VI on a Windows PC from your own g
 
 ## About this repository
 
-This repository holds the website only. `app/` is the launcher's own interface with made-up answers in place of the program. BASIM Launcher is a modified version of [VODKA](https://github.com/skuza-oss/vodka) (GPL-3.0-or-later, see `app/LICENSE`). No game files are included. Not affiliated with Rockstar Games or Take-Two.
+This repository holds the website only. `app/` is the launcher's own interface with made-up answers in place of the program. Developed by BASIM, built with open-source software: see [credits and licences](credits.html) and `app/LICENSE`. No game files are included. Not affiliated with Rockstar Games or Take-Two.
