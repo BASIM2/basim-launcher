@@ -64,3 +64,11 @@ footer{background:var(--deep);padding:44px max(5vw,18px);font-size:14.5px;color:
 .mods,.mods+.mods,.duo .in,.three,footer .in{grid-template-columns:1fr}.mods+.mods img{order:-1}th{width:110px}.cmp{aspect-ratio:4/3}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .hero .by{margin-top:12px;font-weight:700;font-size:18px;color:var(--ink)}
+/* parts added from the website panel */
+[hidden]{display:none!important}.add{margin-top:18px}.pic{margin-top:28px}.pic img{border-radius:14px;margin-inline:auto}
+.fx-grad,.fx-shine{background:linear-gradient(100deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none!important}
+.fx-shine{background-image:linear-gradient(100deg,var(--a) 0 38%,#fff 50%,var(--a) 62% 100%);background-size:260% 100%;animation:shine 4s linear infinite}@keyframes shine{from{background-position:130% 0}to{background-position:-130% 0}}
+.fx-glow{text-shadow:0 0 22px var(--a),0 0 6px color-mix(in srgb,var(--a) 60%,transparent)!important}
+.fx-box{background:var(--a);color:var(--on)!important;padding:.15em .55em;border-radius:10px;width:fit-content}
+.fx-line{text-decoration:underline var(--a) .12em;text-underline-offset:.22em}
+@media(prefers-reduced-motion:reduce){.fx-shine{animation:none}}
