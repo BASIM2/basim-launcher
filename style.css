@@ -63,3 +63,4 @@ footer{background:var(--deep);padding:44px max(5vw,18px);font-size:14.5px;color:
 .pick,.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pick button{flex:none}
 .mods,.mods+.mods,.duo .in,.three,footer .in{grid-template-columns:1fr}.mods+.mods img{order:-1}th{width:110px}.cmp{aspect-ratio:4/3}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button{flex:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hero .by{margin-top:12px;font-weight:700;font-size:18px;color:var(--ink)}
